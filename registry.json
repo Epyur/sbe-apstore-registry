@@ -355,14 +355,14 @@
       "ownerEmail": "polishchuk@tn.ru",
       "appId": "kb",
       "selfHosted": true,
-      "uploadedAt": "2026-11-24T07:14:48Z",
+      "uploadedAt": "2026-11-30T16:51:46Z",
       "uploadedBy": "polishchuk@tn.ru",
       "hashes": {
-        "manifest": "5ee26f3d31e97b90f1bff51272c8413546f1019e27548644b36a5476a8acd792",
-        "main": "1635f23de793b5faa9d9b21d9131208a07d7b360c096ed70437eccbe5624e850",
-        "styles": "002ccea6269abe4d58f645495c164c0c09e35690c13a4c314e12da9003191f8b"
+        "manifest": "0a919a0b84f531638e8795809bdf8a7e0f89e2922aa03435bfb43051f992622c",
+        "main": "bf7d5fb72630f7867f07ec1c97af3a539b2695a201309f8882a9cc35bf11104b",
+        "styles": "f76b575b0ffb6f74bdd6b1fd6b6c841038ed1c9736e5530875023c25823d6495"
       },
-      "version": "0.4.6"
+      "version": "0.4.7"
     },
     {
       "id": "sbe-telegram",
