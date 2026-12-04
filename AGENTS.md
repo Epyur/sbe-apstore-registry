@@ -22,6 +22,12 @@
 `/registry.json`; `manifest.json` отдаёт `0.2.8`. В git-копии реестра изменена
 ровно одна запись (`sbe-photobank`), записей **23**, набор `id` тот же.
 
+**Резервный путь GitHub неприменим:** `Epyur/sbe-photobank` закрытый —
+`raw.githubusercontent.com/Epyur/sbe-photobank/main/{manifest.json,main.js,styles.css}`
+отвечают `404` (проверено 2026-12-05). Раздача идёт только с сервера
+(`selfHosted: true`); клиент со старым `sbe-core`, не знающим про `selfHosted`,
+это обновление поставить не сможет.
+
 **Найденный рассинхрон (не исправлялся в этом заходе).** Git-копия реестра
 отставала от живого сервера по **21 записи из 23** — в основном `hashes` и
 `uploadedAt` (живой реестр подставляет их из `registry_file_overrides`, а в git
