@@ -1,5 +1,32 @@
 # AGENTS.md — sbe-apstore-registry
 
+## 2026-12-05 — sbe-llm 0.1.10 и sbe-photobank 0.2.10 (таймауты ИИ и честное описание)
+
+Два плагина выложены одним заходом; живой `/registry.json` → git-копия, изменены
+ровно две записи, набор `id` — **23**, порядок тот же.
+
+**`sbe-llm` 0.1.9 → 0.1.10.** Клиент: своя политика повторов (`maxAttemptsFor`),
+клиентский таймаут 180 с помечается флагом; сервер (`llm-service`, ветка
+`backend`): таймаут провайдера 170 с, таймаут → 504 `upstream timeout`, сетевой
+сбой → 502. Файлы self-hosted: `manifest 39d108f2…`, `main 520132a7…`,
+`styles 4097db8b…` (стили изменились пересборкой — в них попала кириллица из
+общих CSS). Коммиты: `backend` `0b0e5e9`, `main` `741f868`. `uploadedAt`
+`2026-12-05T10:32:38Z` — из `registry_file_overrides` после самораздачи.
+
+**`sbe-photobank` 0.2.9 → 0.2.10.** Счётчик `describeFailed` стал честным
+(`describeStrict`), поле «Инструкции» в модалке контекста, переописание больше не
+теряет автора кадра, импорт — `shot_at`/ручную локацию. Файлы self-hosted:
+`manifest 9235534c…`, `main 7e067319…`, `styles 29eae73f…` (стили не менялись).
+Коммиты: `backend` `5c913cf`, `main` `7b982dc`. `uploadedAt`
+`2026-12-05T10:34:17Z` — из оверлея после `kb_selfhost.sh`.
+
+**Порядок выкладки:** `llm-service` (серверная часть таймаутов) → `sbe-llm` →
+`sbe-photobank`. Проверено по https: все шесть файлов — 200, SHA-256 совпали с
+`hashes` записей; `manifest.json` отдают 0.1.10 и 0.2.10.
+
+**Резервный путь GitHub неприменим:** `Epyur/sbe-llm` и `Epyur/sbe-photobank`
+закрытые, `raw.githubusercontent.com` отвечает `404`; раздача только с сервера.
+
 ## 2026-12-05 — sbe-photobank 0.2.9 (push не врёт, надгробия, дедуп, прогресс импорта)
 
 `sbe-photobank` 0.2.8 → **0.2.9**: `push` отвечает `accepted`/`rejected` и клиент

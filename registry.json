@@ -35,11 +35,11 @@
       "ownerEmail": "polishchuk@tn.ru",
       "appId": "photo",
       "selfHosted": true,
-      "uploadedAt": "2026-12-05T09:15:30Z",
+      "uploadedAt": "2026-12-05T10:34:17Z",
       "uploadedBy": "polishchuk@tn.ru",
       "hashes": {
-        "manifest": "d3f0c4339f10ce5bc41908e2d53c32f39c3dc7440efb5eff6ff4d314730f722d",
-        "main": "bae958e3e0fe5da7e26721a461c8c07d595a956a05d56cd6bbe28b9c67899599",
+        "manifest": "9235534c9a5f49b81f01089cf35a1a5480045013b14b282e73e056d4e1ebac3e",
+        "main": "7e06731900173be44c9883d20dd56c62eecb0a032a059451131176eef789ef66",
         "styles": "29eae73fe9b4bde17571c9e59ab84fe13264b90de65f97527f8cdec4acdc145b"
       }
     },
@@ -328,12 +328,12 @@
       "ownerEmail": "polishchuk@tn.ru",
       "appId": "llm",
       "selfHosted": true,
-      "uploadedAt": "2026-10-01T10:22:42Z",
+      "uploadedAt": "2026-12-05T10:32:38Z",
       "uploadedBy": "polishchuk@tn.ru",
       "hashes": {
-        "manifest": "0b02a78ec272c2431ff583adf3f6456d50469e80feed8f21805be80998fa75a6",
-        "main": "d850478d739e44ce7dd17edc7f8a2d67608e231750455c0b5f39006c52b07799",
-        "styles": "3b3d523132771502639f0403466aecf7acf4488ee4a329a9de1e27d9afd75bb9"
+        "manifest": "39d108f2e11feb28f2dc51c7604d8281ba84c8fe45ca53fdc36a81e19b40b89f",
+        "main": "520132a777c9384bdf23fbd3474df470f8bd826b0793db8139cad9a227d1d92d",
+        "styles": "4097db8b854055d75e42129d86297ba42f67a55634c1743a11aa81f755c6d51b"
       }
     },
     {
