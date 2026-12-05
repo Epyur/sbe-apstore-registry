@@ -1,5 +1,34 @@
 # AGENTS.md — sbe-apstore-registry
 
+## 2026-12-05 — sbe-photobank 0.2.9 (push не врёт, надгробия, дедуп, прогресс импорта)
+
+`sbe-photobank` 0.2.8 → **0.2.9**: `push` отвечает `accepted`/`rejected` и клиент
+ставит `synced` только принятым; `pull?since=` отдаёт `deleted` (таблица
+`photo_tombstones`), и кэш чистится по факту удаления; одиночная загрузка
+считает SHA-256 и не создаёт дубль без подтверждения; импорт показывает прогресс
+и останавливается кнопкой; ошибка синхронизации видна в топбаре; на сервере —
+семафор rclone и LRU-кэш миниатюр. Разбор — `sbe-photobank/AGENTS.md` и
+`photo-service/AGENTS.md` (ветка `backend`).
+
+Файлы self-hosted: `manifest d3f0c433…`, `main bae958e3…`, `styles 29eae73f…`
+(стили не менялись с 0.2.8; `main` изменился кодом клиента). Коммиты плагина:
+`backend` `1287e39`, `main` `bfa972d` (срез без `photo-service/` и
+`photo-render/`). `uploadedAt` `2026-12-05T09:15:30Z` — значение из
+`registry_file_overrides` после самораздачи (`kb_selfhost.sh sbe-photobank`),
+не посчитано локально.
+
+Проверено по https: `/plugins/sbe-photobank/{manifest.json,main.js,styles.css}`
+— 200, все три SHA-256 совпали и с файлами на раздаче, и с `hashes` записи
+`/registry.json`; `manifest.json` отдаёт `0.2.9`. В git-копии изменена ровно одна
+запись (`sbe-photobank`), записей **23**, набор `id` и порядок те же.
+
+**Порядок выкладки этого релиза:** сначала `photo-service` (`photo_tombstones`
+создаётся миграцией, старый клиент её не замечает), затем плагин и реестр.
+
+**Резервный путь GitHub неприменим:** `Epyur/sbe-photobank` закрытый —
+`raw.githubusercontent.com/Epyur/sbe-photobank/main/{manifest.json,main.js,styles.css}`
+отвечают `404`; раздача идёт только с сервера (`selfHosted: true`).
+
 ## 2026-12-05 — git-копия реестра догнала живой сервер (PROC-1)
 
 Сверка `https://epyur.fvds.ru/registry.json` с этой копией: набор `id` совпадал

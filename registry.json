@@ -35,12 +35,12 @@
       "ownerEmail": "polishchuk@tn.ru",
       "appId": "photo",
       "selfHosted": true,
-      "uploadedAt": "2026-12-04T22:11:24Z",
+      "uploadedAt": "2026-12-05T09:15:30Z",
       "uploadedBy": "polishchuk@tn.ru",
       "hashes": {
-        "manifest": "67c728af9557170b1150db7a2fc818419ec8320c4a108213898243a94cdc21bf",
-        "main": "fe444cea9e110c4663d670034dd93fb095b1116a4c17eee6274869521fe2846a",
-        "styles": "455b87e287091a4f6376c353da8397223c89d59549cf837ead90e973c8f198d6"
+        "manifest": "d3f0c4339f10ce5bc41908e2d53c32f39c3dc7440efb5eff6ff4d314730f722d",
+        "main": "bae958e3e0fe5da7e26721a461c8c07d595a956a05d56cd6bbe28b9c67899599",
+        "styles": "29eae73fe9b4bde17571c9e59ab84fe13264b90de65f97527f8cdec4acdc145b"
       }
     },
     {
