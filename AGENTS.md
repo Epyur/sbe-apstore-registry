@@ -1,5 +1,27 @@
 # AGENTS.md — sbe-apstore-registry
 
+## 2026-12-05 — git-копия реестра догнала живой сервер (PROC-1)
+
+Сверка `https://epyur.fvds.ru/registry.json` с этой копией: набор `id` совпадал
+(**23 записи**, тот же порядок), но по значениям расходились **21 запись из 23**.
+В git подставлены значения живого реестра — только поля `hashes`, `uploadedAt`,
+`uploadedBy`, `selfHosted`, `appId`; прочие поля, порядок записей и порядок
+ключей внутри записей не тронуты.
+
+- `sbe-dashboards`, `sbe-mailer`, `sbe-llm`, `sbe-telegram` — другие `hashes`
+  (и `uploadedAt` у dashboards/mailer/telegram);
+- `sbe-contacts`, `sbe-ekn`, `sbe-requests`, `sbe-calendar`, `sbe-tasks`,
+  `sbe-yougile` — в git не было `hashes`, `selfHosted`, `uploadedAt`,
+  `uploadedBy`;
+- `sbe-mobile`, `sbe-offers`, `sbe-apstore` — расхождение `uploadedAt` в
+  пределах 32 секунд (момент записи строки `registry_file_overrides`).
+
+Проверка: после правки нормализованное сравнение всех 23 записей по всем полям
+даёт **0 расхождений** с живым реестром (порядок ключей и порядок записей не в
+счёт: эндпоинт пересобирает JSON); `id` — 23, дублей нет, порядок тот же.
+Живой реестр на сервере не менялся — правка только в git-копии, чтобы будущая
+синхронизация «git → сервер» не откатила боевые хэши.
+
 ## 2026-12-05 — sbe-photobank 0.2.8 (импорт папки читает диск, а не индекс вольта)
 
 `sbe-photobank` 0.2.7 → **0.2.8**: импорт обходит папку через `adapter.list`

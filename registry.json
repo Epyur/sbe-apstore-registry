@@ -14,12 +14,12 @@
       ],
       "ownerEmail": "polishchuk@tn.ru",
       "selfHosted": true,
-      "uploadedAt": "2026-10-02T13:45:13Z",
+      "uploadedAt": "2026-10-06T12:05:41Z",
       "uploadedBy": "polishchuk@tn.ru",
       "hashes": {
-        "manifest": "e43bfbf3c3e5bc965aaddf40f3518cf123046e56aba5e45af3f50e4d7389ef38",
-        "main": "27b0c4837c44a8517a9694552c53a49b1d91b640f6bed6666f330132d2287291",
-        "styles": "8a51f7c1dfb29625ef8d349af886c0702cac17772575bcfa7a1016b6289ba526"
+        "manifest": "b730d7ebc9c57e247c04f5cc46618f23fecd0a060e1e8874ce1c785197c22908",
+        "main": "a084c7948af8e9b82a2a260b7bf73a140b42a4e2d3f49128fcf0f9d5193a5cad",
+        "styles": "8fabd452cef46f8279c0a00c1a077fddaf5a6936ad8391fc6056073e4ce95072"
       }
     },
     {
@@ -75,7 +75,7 @@
       ],
       "ownerEmail": "polishchuk@tn.ru",
       "selfHosted": true,
-      "uploadedAt": "2026-11-19T19:46:49Z",
+      "uploadedAt": "2026-11-19T19:47:21Z",
       "uploadedBy": "polishchuk@tn.ru",
       "hashes": {
         "manifest": "50ca4fafb0bea92e65ca7ed96d154ae3b76c2a0ad178f0a4a06d63edc87c3afe",
@@ -116,7 +116,15 @@
         "tools"
       ],
       "ownerEmail": "polishchuk@tn.ru",
-      "appId": "contacts"
+      "appId": "contacts",
+      "selfHosted": true,
+      "uploadedAt": "2026-09-03T15:09:57Z",
+      "uploadedBy": "polishchuk@tn.ru",
+      "hashes": {
+        "main": "146f65cbe1d9215e9bfd7f6bf9a1b5659b8cbd0121f2e02384d58bf3da8174fd",
+        "manifest": "85235b2b45219ba57d35e00ec1d0b076f87e3f077d7cfc46114405d612482f59",
+        "styles": "7745ba03165e97c4450b9b74a99a27bbf048352b0baa7f308145f78e4aab27b4"
+      }
     },
     {
       "id": "sbe-lims",
@@ -172,7 +180,15 @@
         "tools"
       ],
       "ownerEmail": "polishchuk@tn.ru",
-      "appId": "ekn"
+      "appId": "ekn",
+      "selfHosted": true,
+      "uploadedAt": "2026-09-03T15:09:57Z",
+      "uploadedBy": "polishchuk@tn.ru",
+      "hashes": {
+        "main": "00916c93b2e636db29391ef6eea0b42f921cd76ecb66c69c09f37a606eb94f4e",
+        "manifest": "0ecb8170ccfe34858374c0356106ea0f9553a770c14c1589ac5ac35cc2d79807",
+        "styles": "2ef77f22bdb4cfc793e8163ac93178c3ede8756a60c88a57aca3692855fe2b22"
+      }
     },
     {
       "id": "sbe-requests",
@@ -185,7 +201,15 @@
         "tools"
       ],
       "ownerEmail": "polishchuk@tn.ru",
-      "appId": "lab"
+      "appId": "lab",
+      "selfHosted": true,
+      "uploadedAt": "2026-10-19T10:30:36Z",
+      "uploadedBy": "polishchuk@tn.ru",
+      "hashes": {
+        "main": "776ea0443d344993b0f136657fdee866eefa9f1e367557496954edaf37000a27",
+        "manifest": "795f82ea6b91ffa130b68f612b817726f12467b30fdab573249899bf7b7f149d",
+        "styles": "9119d7b446b1dc5d587ac7c93032e1d8ead0b39a80bcea4cd6de55fd97becfd8"
+      }
     },
     {
       "id": "sbe-offers",
@@ -205,7 +229,7 @@
         "styles": "2517a7cfd172d3e7027fd82be1a75790e3de1afb40e4cb25d916e823696c5ee6"
       },
       "selfHosted": true,
-      "uploadedAt": "2026-11-23T20:28:03Z",
+      "uploadedAt": "2026-11-23T20:27:54Z",
       "uploadedBy": "polishchuk@tn.ru",
       "version": "0.11.18"
     },
@@ -244,11 +268,11 @@
       "ownerEmail": "polishchuk@tn.ru",
       "appId": "mailer",
       "selfHosted": true,
-      "uploadedAt": "2026-11-13T08:19:40Z",
+      "uploadedAt": "2026-11-17T04:22:58Z",
       "uploadedBy": "polishchuk@tn.ru",
       "hashes": {
-        "manifest": "715938441fdda15b71b275037994a15acb4742b8a0c1f751e5bf1dfbc218ee59",
-        "main": "5031436ca78bac71241c94e3b67b556cb10a1e12b64fa9621d789c482025c8d2",
+        "manifest": "34a4360d0c3a527aeb826dd8ba70caf60a7b9463e6fdadf475ea96ac84b50da2",
+        "main": "65de5b8fa635252a299b0f0d7fecd68ca46882f7c52fe72384553a9e5bd24fd0",
         "styles": "0b7815f02b05ab1e28b0b248735bf470740768fc463f9d1d0c5989d6c4b668be"
       }
     },
@@ -261,7 +285,15 @@
       "hasView": true,
       "categories": [
         "tools"
-      ]
+      ],
+      "selfHosted": true,
+      "uploadedAt": "2026-09-03T15:09:57Z",
+      "uploadedBy": "polishchuk@tn.ru",
+      "hashes": {
+        "main": "263ee22516e5a97bd97ce912fc2c9014e004ab7f290354fe4c92ee9fad54b840",
+        "manifest": "464c30a6ed38c738fa65f777df578badea50987f38234b33e2958eefdf5191d2",
+        "styles": "67d7f37558352d6974fc59bce99fcf87f7b618af9d03aeeb19e68473cedae073"
+      }
     },
     {
       "id": "sbe-apstore",
@@ -275,7 +307,7 @@
       ],
       "ownerEmail": "polishchuk@tn.ru",
       "selfHosted": true,
-      "uploadedAt": "2026-11-19T19:46:49Z",
+      "uploadedAt": "2026-11-19T19:47:21Z",
       "uploadedBy": "polishchuk@tn.ru",
       "hashes": {
         "manifest": "5dd7849b89bd79c237b527aaa0aa5d4bb893a070011635021a97430c1ebe0268",
@@ -295,10 +327,13 @@
       ],
       "ownerEmail": "polishchuk@tn.ru",
       "appId": "llm",
+      "selfHosted": true,
+      "uploadedAt": "2026-10-01T10:22:42Z",
+      "uploadedBy": "polishchuk@tn.ru",
       "hashes": {
-        "manifest": "a9c567c82c3edfeae925aea4c553bfb301bbc07ca99df1eb61ce5a3cbc3db0af",
-        "main": "2a892f33352aec4744b276942e7e420446aa0269fb3eef724e974eef645ca175",
-        "styles": "2f77e28acc3bfd5570f3f28bbffc0eacc4bc329fbac635e675de110e7c4a4525"
+        "manifest": "0b02a78ec272c2431ff583adf3f6456d50469e80feed8f21805be80998fa75a6",
+        "main": "d850478d739e44ce7dd17edc7f8a2d67608e231750455c0b5f39006c52b07799",
+        "styles": "3b3d523132771502639f0403466aecf7acf4488ee4a329a9de1e27d9afd75bb9"
       }
     },
     {
@@ -330,7 +365,15 @@
       "hasView": true,
       "categories": [
         "tools"
-      ]
+      ],
+      "selfHosted": true,
+      "uploadedAt": "2026-10-03T08:52:11Z",
+      "uploadedBy": "polishchuk@tn.ru",
+      "hashes": {
+        "main": "47b351d20ee3ec1905c9487dd6dd94adf0db9bc0d51a857c522769723a997caf",
+        "manifest": "5ceb42c1e50823b61b13456721142c0fc7aab487073539c1f7f092657b57f0f8",
+        "styles": "d442a0f10523eb5302de23268304cb02cd8f5ee4dc6917398ac14bc0bce32ec8"
+      }
     },
     {
       "id": "sbe-yougile",
@@ -340,7 +383,15 @@
       "branch": "main",
       "categories": [
         "system"
-      ]
+      ],
+      "selfHosted": true,
+      "uploadedAt": "2026-09-03T15:09:57Z",
+      "uploadedBy": "polishchuk@tn.ru",
+      "hashes": {
+        "main": "d6afd2ee589775fa743b66ab8780ebfda1b173224359915c1ce507114ee143bf",
+        "manifest": "f0f5ae7ff138b0bf79d04fb1189bb080a61751b6774d43c2fd2536c1de7d598f",
+        "styles": "d3f8a613dfd044e102b6f0a64a76c6e304d2ac1494826b219a8625e7748ea4e3"
+      }
     },
     {
       "id": "sbe-kb",
@@ -375,11 +426,11 @@
       ],
       "ownerEmail": "polishchuk@tn.ru",
       "selfHosted": true,
-      "uploadedAt": "2026-09-28T00:00:00Z",
+      "uploadedAt": "2026-09-28T10:46:30Z",
       "uploadedBy": "polishchuk@tn.ru",
       "hashes": {
-        "manifest": "c4807893ddbaa4484337ce1e20aaf3c6ced6289b9696e66097bdb5a8f30cdcce",
-        "main": "e8012bee9885d1d31f266ac169c856cc6b19a74b51113167aea4b65f388c4c67",
+        "manifest": "fd008b6ffedaa8de311b9d0a1f9c39d0f095c602109155bf5ab59e38aad75c37",
+        "main": "0a79c6cca93db8bef5c09915f4c9dac77d6bbbf0fd16897c24773ab6001a7bed",
         "styles": "49560bd21509b45eb52c99afef1458d890377c08dbd2c4e2f7451202fb6e48b9"
       }
     },
