@@ -139,14 +139,14 @@
       "ownerEmail": "polishchuk@tn.ru",
       "appId": "lab",
       "selfHosted": true,
-      "uploadedAt": "2026-11-25T20:04:25Z",
+      "uploadedAt": "2026-12-09T21:30:36Z",
       "uploadedBy": "polishchuk@tn.ru",
       "hashes": {
-        "manifest": "d61d8109451d95418a40c22a9e0dab5d09a981ef71321cc1ceb44aca566d3aa7",
-        "main": "170cc7cf8453d04a53e92b04e815006d34744897928cf637e7ec2951f8ef52ac",
+        "manifest": "09dc916be8f4c87f7f1c9d7d9dd94567478c38f83920c1c599ef9344ea99aa6a",
+        "main": "c87fd0b7eec0ca6a56eaf9773517e56cd16ec4969002d5accf59eaee00dec7ef",
         "styles": "289f31186065883c4f6796bfe0152b14cac4cac06885f72bb4265ef9bf9c2cdf"
       },
-      "version": "1.1.8"
+      "version": "1.1.9"
     },
     {
       "id": "sbe-access",
