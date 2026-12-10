@@ -1,5 +1,35 @@
 # AGENTS.md — sbe-apstore-registry
 
+## 2026-12-10 — sbe-requests 1.0.11 (видимость проектов и группа заявки по основному)
+
+`sbe-requests` 1.0.10 → **1.0.11**. Следствие серверной правки видимости проектов
+(2026-12-10): закрытый проект больше не отдаётся тем, у кого нет к нему доступа,
+а подпроект без своей группы наследует группу основного проекта
+(`effective_group_id`). В плагине: дерево рисует проект с невидимым родителем
+корневым (раньше он молча пропадал вместе с фильтром по нему), группа новой
+заявки берётся из `effective_group_id`. Разбор и проверки —
+`sbe-requests/AGENTS.md` (v1.0.11), сервер — `sbe-lims` `backend` `368c59c`
+(`lab-service/AGENTS.md`), веб-сервис — `sbe_web_2` `main` `ff6e775`
+(requests 0.1.7/0.1.8, `docs/2026-12-10-sbe-project-visibility-deploy.md`).
+
+Файлы self-hosted: `manifest 6cdafade…`, `main 549d0a8f…`, `styles 54a08832…`
+(стили изменились: сборка собрала их из `sbe-core` и восстановила UTF-8 в
+комментариях — прошлая выкладка отдавала `9119d7b4…`). `uploadedAt`
+`2026-12-10T13:04:12Z` — из `registry_file_overrides` после
+`lims_selfhost.sh sbe-requests`. Коммит плагина: `main` `30232c6`. В git-копии
+реестра изменена ровно одна запись (`sbe-requests`), записей **23**, набор `id`
+и порядок те же; сверка git-копии с живым `/registry.json` по
+`version`/`hashes`/`uploadedAt`/`uploadedBy`/`selfHosted`/`appId` — **0
+расхождений**.
+
+Проверено по https: `/plugins/sbe-requests/{manifest.json,main.js,styles.css}` —
+200, все три SHA-256 совпали и с локальной сборкой, и с `hashes` записи
+`/registry.json`; `manifest.json` отдаёт `1.0.11`.
+
+Резервный путь GitHub рабочий (в отличие от `sbe-photobank`):
+`raw.githubusercontent.com/Epyur/sbe-requests/main/manifest.json` — 200,
+`version 1.0.11`; но клиенты берут файлы с сервера (`selfHosted: true`).
+
 ## 2026-12-10 — sbe-photobank 0.2.11 (выделение карточек протяжкой, Shift и Ctrl)
 
 `sbe-photobank` 0.2.10 → **0.2.11**. В сетке Фотобанка карточки теперь выделяются

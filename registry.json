@@ -203,12 +203,12 @@
       "ownerEmail": "polishchuk@tn.ru",
       "appId": "lab",
       "selfHosted": true,
-      "uploadedAt": "2026-10-19T10:30:36Z",
+      "uploadedAt": "2026-12-10T13:04:12Z",
       "uploadedBy": "polishchuk@tn.ru",
       "hashes": {
-        "main": "776ea0443d344993b0f136657fdee866eefa9f1e367557496954edaf37000a27",
-        "manifest": "795f82ea6b91ffa130b68f612b817726f12467b30fdab573249899bf7b7f149d",
-        "styles": "9119d7b446b1dc5d587ac7c93032e1d8ead0b39a80bcea4cd6de55fd97becfd8"
+        "main": "549d0a8f5836157ea261600f432c449f2808d704c9aa6e641782f0d3309d7745",
+        "manifest": "6cdafade8609ce4051a6881299a242ce427848c8d4d6013215240157bfb95bde",
+        "styles": "54a08832da75f57c4746c6e2f690c2574282f71dd1f05b140cc0644f36dfd8c0"
       }
     },
     {
