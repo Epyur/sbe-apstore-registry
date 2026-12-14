@@ -1,5 +1,36 @@
 # AGENTS.md — sbe-apstore-registry
 
+## 2026-12-14 — sbe-photobank 0.2.12 (дерево папок не прыгает наверх, кнопка «Назад»)
+
+`sbe-photobank` 0.2.11 → **0.2.12**. Дерево папок больше не отбрасывает список в
+начало при выборе папки: `scrollTop` списка `.tn-photo-nav` запоминается перед
+перестройкой вида и возвращается после неё (раньше `render()` пересоздавал
+контейнер целиком). Вход по карточке подпапки из сетки по-прежнему доводит
+активную строку до видимой части (`scrollIntoView({ block: 'nearest' })`).
+Внутри папки над сеткой появилась кнопка «← Назад» — подняться на уровень выше,
+из верхней папки — в «Корень»; в самом корне кнопки нет. Разбор и проверки —
+`sbe-photobank/AGENTS.md`, запись v0.2.12b.
+
+Файлы self-hosted: `manifest 2b20eb74…`, `main 8b790a5e…`, `styles 5a856d93…`
+(стили изменились — правило `.tn-photo-back`; прошлая выкладка отдавала
+`6d79a8a2…`). `uploadedAt` `2026-12-14T09:17:27Z` — из `registry_file_overrides`
+после `kb-selfhost.sh sbe-photobank` (на сервере скрипт с ДЕФИСОМ), не посчитано
+локально. Коммиты плагина: `backend` `9351aae` (клиент и доки), `main` `52da4e0`
+(срез без `photo-service/`). В git-копии реестра изменена ровно одна запись
+(`sbe-photobank`); записей **23**, набор `id` и порядок те же; сверка git-копии с
+живым `/registry.json` по `hashes`/`uploadedAt`/`uploadedBy`/`selfHosted`/`appId`
+— **0 расхождений**.
+
+Проверено по https: `/plugins/sbe-photobank/{manifest.json,main.js,styles.css}`
+— 200, все три SHA-256 совпали и с локальной сборкой (она же в коммите), и с
+`hashes` записи `/registry.json`; `manifest.json` отдаёт `0.2.12`. До выкладки
+на раздаче стояла 0.2.11 (`manifest c0aeaf1f…`, `main be467e71…`,
+`styles 6d79a8a2…`).
+
+**Резервный путь GitHub неприменим:** `Epyur/sbe-photobank` закрытый —
+`raw.githubusercontent.com/Epyur/sbe-photobank/main/{manifest.json,main.js,styles.css}`
+отвечают `404`; раздача идёт только с сервера (`selfHosted: true`).
+
 ## 2026-12-10 — sbe-requests 1.0.11 (видимость проектов и группа заявки по основному)
 
 `sbe-requests` 1.0.10 → **1.0.11**. Следствие серверной правки видимости проектов
