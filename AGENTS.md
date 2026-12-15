@@ -1,5 +1,30 @@
 # AGENTS.md — sbe-apstore-registry
 
+## 2026-12-15 — sbe-photobank 0.2.13 (пакетное скачивание выделенных фото одним ZIP)
+
+`sbe-photobank` 0.2.12 → **0.2.13**. В режиме выбора появилась кнопка «⬇ Скачать
+выбранные»: оригиналы выделенных кадров уходят одним ZIP через `POST
+/api/photo/batch-download` (photo-service, лимит 200, потоковая отдача, проверка
+видимости каждого фото). Разбор и проверки — `sbe-photobank/AGENTS.md`, запись
+v0.2.13b; сервер — `photo-service/AGENTS.md`.
+
+Файлы self-hosted: `manifest b45661d8…`, `main 141318b6…`, `styles 5a856d93…`
+(стили не менялись с 0.2.12). `uploadedAt` `2026-12-15T12:59:05Z` — из
+`registry_file_overrides` после `kb-selfhost.sh sbe-photobank` (на сервере скрипт
+с ДЕФИСОМ), не посчитано локально. Коммиты плагина: `backend` `a53be0f` (клиент,
+photo-service, доки), `main` `22fab01` (срез без `photo-service/`). В git-копии
+изменена ровно одна запись (`sbe-photobank`), записей **23**, набор `id` и порядок
+те же.
+
+Проверено по https: `/plugins/sbe-photobank/{manifest.json,main.js,styles.css}`
+— 200, все три SHA-256 совпали и с локальной сборкой, и с `hashes` живой записи
+`/registry.json`; `manifest.json` отдаёт `0.2.13`. До выкладки на раздаче стояла
+0.2.12 (`manifest 2b20eb74…`, `main 8b790a5e…`, `styles 5a856d93…`).
+
+**Резервный путь GitHub неприменим:** `Epyur/sbe-photobank` закрытый —
+`raw.githubusercontent.com/Epyur/sbe-photobank/main/{manifest.json,main.js,styles.css}`
+отвечают `404`; раздача идёт только с сервера (`selfHosted: true`).
+
 ## 2026-12-14 — sbe-photobank 0.2.12 (дерево папок не прыгает наверх, кнопка «Назад»)
 
 `sbe-photobank` 0.2.11 → **0.2.12**. Дерево папок больше не отбрасывает список в
