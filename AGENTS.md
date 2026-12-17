@@ -1,5 +1,33 @@
 # AGENTS.md — sbe-apstore-registry
 
+## 2026-12-17 — sbe-photobank 0.2.13 (пересборка UI: чекер и правила подборки для референс-листов)
+
+Версия не менялась (`0.2.13`, команды «Фиксируй» не было). В клиенте
+Фотобанка у общей подборки появился чекер «Использовать фотографии в
+референс-листах» и два поля правил ИИ («Учитывать при генерации»,
+«Запрещено»); сервер (`photo-service`) — три колонки, частичный патч
+`POST /collections/{id}` и read-only `GET /collections/{id}/sheet-rules`.
+Разбор и проверки — `sbe-photobank/AGENTS.md` и `photo-service/AGENTS.md`
+(запись 2026-12-17), протокол выкладки — там же.
+
+Файлы self-hosted: `manifest b45661d8…` (не менялся), `main 9ca1c6b8…`
+(было `141318b6…`), `styles 5a856d93…` (не менялся). `uploadedAt`
+`2026-12-17T12:36:58Z` — из `registry_file_overrides` после
+`kb-selfhost.sh sbe-photobank`, не посчитано локально. Коммиты плагина:
+`backend` `69f85e5` + `bbcf7f0` (+ docs), `main` `08c2b37` (срез без
+`photo-service/`). В git-копии изменена ровно одна запись (`sbe-photobank`),
+записей **23**, набор `id` и порядок те же.
+
+Проверено по https: `/plugins/sbe-photobank/{manifest.json,main.js,styles.css}`
+— 200, все три SHA-256 совпали и с локальной сборкой, и с `hashes` живой записи
+`/registry.json`; `manifest.json` отдаёт `0.2.13`. До выкладки на раздаче стоял
+`main 141318b6…`. `photo-service` пересобран отдельно (`mailers-photo-1`,
+healthy по процессу/логам, RestartCount 0; миграция применила три колонки).
+
+**Резервный путь GitHub неприменим:** `Epyur/sbe-photobank` закрытый —
+`raw.githubusercontent.com/Epyur/sbe-photobank/main/{manifest.json,main.js,styles.css}`
+отвечают `404`; раздача идёт только с сервера (`selfHosted: true`).
+
 ## 2026-12-15 — sbe-photobank 0.2.13 (пакетное скачивание выделенных фото одним ZIP)
 
 `sbe-photobank` 0.2.12 → **0.2.13**. В режиме выбора появилась кнопка «⬇ Скачать
