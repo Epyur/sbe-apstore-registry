@@ -1,5 +1,31 @@
 # AGENTS.md — sbe-apstore-registry
 
+## 2026-12-17 — sbe-photobank 0.2.14 (поднята версия и пересобрана самораздача)
+
+`sbe-photobank` 0.2.13 → **0.2.14** (`manifest.json` 0.2.14, `package.json`
+0.2.14b на `backend` / 0.2.14 на `main`). Код клиента после прошлой выкладки не
+менялся (правила общей подборки для референс-листов); поднята версия, обновлён
+текст новости ЦУП (`announceOnce`), пересобраны `main.js`/`manifest.json` и
+перевыложена самораздача, чтобы Obsidian/ЦУП увидели обновление. Разбор и
+проверки — `sbe-photobank/AGENTS.md` (запись 2026-12-17 v0.2.14b).
+
+Файлы self-hosted: `manifest 60807ec0…` (было `b45661d8…`), `main 239d9025…`
+(было `9ca1c6b8…`), `styles 5a856d93…` (не менялся). `uploadedAt`
+`2026-12-17T13:00:14Z` — из `registry_file_overrides` после
+`kb-selfhost.sh sbe-photobank`, не посчитано локально. Бэкап прежних файлов —
+`/root/backups/photo-plugin-20261217-1600/`. Коммиты плагина: `backend`
+`152a688`, `main` `fb27d16` (срез без `photo-service/`). В git-копии изменена
+ровно одна запись (`sbe-photobank`), записей **23**, набор `id` и порядок те же.
+
+Проверено по https: `/plugins/sbe-photobank/{manifest.json,main.js,styles.css}`
+— 200, все три SHA-256 совпали и с локальной сборкой, и с `hashes` живой записи
+`/registry.json`; `manifest.json` отдаёт `0.2.14`. `photo-service` не
+передеплоивался, Caddy/compose/`.env` не трогались.
+
+**Резервный путь GitHub неприменим:** `Epyur/sbe-photobank` закрытый —
+`raw.githubusercontent.com/Epyur/sbe-photobank/main/{manifest.json,main.js,styles.css}`
+отвечают `404`; раздача идёт только с сервера (`selfHosted: true`).
+
 ## 2026-12-17 — sbe-photobank 0.2.13 (пересборка UI: чекер и правила подборки для референс-листов)
 
 Версия не менялась (`0.2.13`, команды «Фиксируй» не было). В клиенте
