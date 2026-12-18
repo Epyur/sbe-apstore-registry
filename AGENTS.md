@@ -1,5 +1,30 @@
 # AGENTS.md — sbe-apstore-registry
 
+## 2026-12-18 — sbe-agent 0.5.7 (тулы PIM QRC.ai через agent-service)
+
+`sbe-agent` 0.5.5 → **0.5.7**. Клиент: новый тул-модуль PIM (QRC.ai) и подключение
+в окне агента, новость ЦУП переписана под 0.5.7; серверная часть `agent-service`
+(ручки `/api/agent/pim/{tools,tool}`) выложена отдельным заходом 2026-12-18.
+Разбор и проверки — `sbe-agent/AGENTS.md` (запись v0.5.7), коммит плагина:
+`main` `b6ac65c` (срез без `agent-service/`).
+
+Файлы self-hosted: `manifest 02d8df1c…` (было `dc0a6f07…`), `main 315cd3d3…`
+(было `d0fdeac8…`), `styles f04ede7f…` (не менялся). `uploadedAt`
+`2026-12-18T18:56:37Z` — из `registry_file_overrides` после
+`kb-selfhost.sh sbe-agent`, не посчитано локально. Бэкап прежних файлов и
+`www/registry.json` — `/root/backups/agent-plugin-20261218-2156/`. Базовый
+`www/registry.json` и эта git-копия обновлены до 0.5.7 (у базового файла —
+только запись `sbe-agent`, запись на месте, inode не менялся); в git-копии
+изменена ровно одна запись (`sbe-agent`), записей **23**, набор `id` и порядок
+те же.
+
+Проверено по https: `/plugins/sbe-agent/{manifest.json,main.js,styles.css}` —
+200, все три SHA-256 совпали с `git show main:<file>` и с `hashes` живой записи
+`/registry.json`; `manifest.json` отдаёт `0.5.7`, `/registry.json` отдаёт
+запись `sbe-agent` с `version 0.5.7` и теми же суммами. До выкладки на раздаче
+стояла 0.5.5 (`manifest dc0a6f07…`, `main d0fdeac8…`, `styles f04ede7f…`).
+Раздача идёт с сервера (`selfHosted: true`); Caddy/compose/`.env` не трогались.
+
 ## 2026-12-17 — sbe-photobank 0.2.14 (поднята версия и пересобрана самораздача)
 
 `sbe-photobank` 0.2.13 → **0.2.14** (`manifest.json` 0.2.14, `package.json`
