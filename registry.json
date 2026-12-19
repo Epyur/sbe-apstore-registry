@@ -467,7 +467,15 @@
       ],
       "ownerEmail": "polishchuk@tn.ru",
       "appId": "gateway",
-      "version": "0.1.0"
+      "selfHosted": true,
+      "uploadedAt": "2026-12-19T07:20:55Z",
+      "uploadedBy": "polishchuk@tn.ru",
+      "hashes": {
+        "manifest": "1045f351099b53e984d529d6d22557d6f2fba865293b886ea8f5be06116f5e14",
+        "main": "fe9696dd6479d3095346ad77ab86f803cc36c3ec470ff6000c08f5a286575346",
+        "styles": "e6701269ce774f728f6baa04ff1af4f1499ed3dc3875f34965d98fb3369c4f15"
+      },
+      "version": "0.1.1"
     }
   ]
 }

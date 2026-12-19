@@ -1,5 +1,62 @@
 # AGENTS.md — sbe-apstore-registry
 
+## 2026-12-19 — sbe-gateway 0.1.1 (два MCP-подключения; первая самораздача)
+
+`sbe-gateway` 0.1.0 → **0.1.1**. Клиент: два независимых MCP-подключения
+(`sbe` — шлюз SBE с ключом `sbg_…` в `SBE_AGENT_TOKEN`, `pim` — QRC.ai PIM с
+`PIM_MCP_TOKEN`, по умолчанию выключен), конфиг OpenCode только из включённых
+серверов, две раздельные проверки подключения, настройки `mcp.sbe`/`mcp.pim`
+без секретов. Серверный `gateway-service` (`0.1.1b`): публичная несекретная
+`GET /api/gateway/mcp-servers` + env `GATEWAY_PIM_MCP_PUBLIC_URL`; PIM-токен в
+`gateway-service` не попадает, прокси PIM нет. Разбор и проверки —
+`sbe-gateway/AGENTS.md`. Коммиты плагина: `backend` `6624645`, `main` `028fb6b`
+(срез без `gateway-service/`).
+
+**Сервер `gateway-service`.** Бэкап `/root/backups/gateway-service-20261219-071749/`
+(исходники + `image-before.txt` `sha256:aa1a19b1…`); доставка
+`git archive 6624645:gateway-service`; `docker compose up -d --build gateway`
+пересоздал только `mailers-gateway-1` (соседние контейнеры не
+пересоздавались), compose/`.env`/миграции не менялись. Проверено:
+`/api/gateway/health` → 200 `{"status":"ok"}`; `/api/gateway/mcp-servers` → 200,
+`Cache-Control: no-store`, две записи `sbe`/`pim`, `pim.url` =
+`https://mcp.logic-team.pro/api/pim/mcp`; `whoami`/`/mcp` без ключа → 401;
+`POST /mcp-servers` → 405; `GATEWAY_WRITE_ENABLED=false`; в env gateway нет
+`PIM_MCP_TOKEN`/`QRC_API_TOKEN`; `docker logs --tail 200 mailers-gateway-1` —
+2 строки старта, совпадений `PIM_MCP_TOKEN`/`QRC_API_TOKEN`/`Bearer`/`sbg_` —
+0. `https://mcp.logic-team.pro/api/pim/health` и
+`https://epyur.fvds.ru/api/pim/health` → 200 (не затронуты).
+
+**Файлы self-hosted:** `manifest 1045f351099b53e984d529d6d22557d6f2fba865293b886ea8f5be06116f5e14`,
+`main fe9696dd6479d3095346ad77ab86f803cc36c3ec470ff6000c08f5a286575346`,
+`styles e6701269ce774f728f6baa04ff1af4f1499ed3dc3875f34965d98fb3369c4f15`.
+`uploadedAt` `2026-12-19T07:20:55Z` — из `registry_file_overrides` после
+`sh kb-selfhost.sh sbe-gateway` (не посчитано локально), `uploaded_by`
+`polishchuk@tn.ru`. До выкладки файлы на раздаче отдавали 404, запись была
+`0.1.0` без хэшей. Бэкап `www/registry.json` —
+`/opt/mailers/www/registry.json.bak-gateway-20261219-072125` (и
+`/root/backups/gateway-plugin-20261219-072125/registry.json`); запись
+`sbe-gateway` обновлена на месте, inode `858923` не менялся (sha256 файла
+`0ae54355…` → `b75ddebf…`). Базовый `www/registry.json` и эта git-копия
+обновлены до 0.1.1; в git-копии изменена ровно одна запись (`sbe-gateway`),
+записей **23**, набор `id` и порядок те же, нормализованное сравнение с живым
+`/registry.json` — **0 расхождений**.
+
+Проверено по https: `/plugins/sbe-gateway/{manifest.json,main.js,styles.css}` —
+200, все три SHA-256 совпали с `git show main:<file>`, локальной сборкой и
+`hashes` живой записи `/registry.json`; `manifest.json` отдаёт `0.1.1`;
+запись `/registry.json` — `version 0.1.1`, `selfHosted: true`, `hashes`,
+`uploadedAt 2026-12-19T07:20:55Z`, `uploadedBy polishchuk@tn.ru`,
+`appId gateway`, `branch main`; 23 записи без дублей; серверные файлы и
+строка `registry_file_overrides` совпадают.
+
+**Откат:** `gateway-service` — восстановить из
+`/root/backups/gateway-service-20261219-071749/gateway-service` и
+`cd /opt/mailers && docker compose up -d --build gateway` (БД не менялась);
+плагин/реестр (первая публикация) — вернуть `www/registry.json` из бэкапа,
+удалить строку `registry_file_overrides` для `sbe-gateway` и каталог
+`/opt/mailers/www/plugins/sbe-gateway/`, откатить коммит реестра; вернуть
+плагин к состоянию «запись 0.1.0 без файлов».
+
 ## 2026-12-18 — sbe-agent 0.5.7 (тулы PIM QRC.ai через agent-service)
 
 `sbe-agent` 0.5.5 → **0.5.7**. Клиент: новый тул-модуль PIM (QRC.ai) и подключение
