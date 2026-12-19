@@ -1,5 +1,75 @@
 # AGENTS.md — sbe-apstore-registry
 
+## 2026-12-19 — sbe-gateway 0.1.2 (PIM через прокси шлюза по личному ключу)
+
+`sbe-gateway` 0.1.1 → **0.1.2**. Клиент: PIM MCP теперь через прокси
+`gateway-service` по личному ключу `sbg_` (`SBE_AGENT_TOKEN`), поле `pim.url`
+убрано, оба сервера (`sbe`/`pim`) на `SBE_AGENT_TOKEN`/`agent-key`;
+`PIM_MCP_TOKEN` из плагина/бандла/конфига убран. Серверный
+`gateway-service` (`0.1.2b`): `POST /api/gateway/pim/mcp` — прокси к
+внутреннему `pim-mcp:3000/mcp` с серверным `PIM_MCP_TOKEN`; новые env
+`GATEWAY_PIM_MCP_INTERNAL_URL`, `GATEWAY_PIM_PUBLIC_URL`; `GET
+/api/gateway/mcp-servers` отдаёт для `pim` прокси-URL и `SBE_AGENT_TOKEN`.
+Разбор и проверки — `sbe-gateway/AGENTS.md`. Коммиты плагина: `backend`
+`82fdc39`, `main` `541362f` (срез без `gateway-service/`).
+
+**Сервер `gateway-service`.** Инфраструктура (`sbe-core/docker`, отдельное
+окно) уже пробросила в `gateway` `PIM_MCP_TOKEN` и
+`GATEWAY_PIM_MCP_INTERNAL_URL=http://pim-mcp:3000/mcp`, Caddy на
+`mcp.logic-team.pro` — `/api/gateway/pim/*` без среза. Выкладка: бэкап
+`/root/backups/gateway-service-20261219-085533/` (исходники + `image-before.txt`
+`sha256:1184bfd5…`); доставка `git archive 82fdc39:gateway-service`;
+`docker compose up -d --build gateway` пересоздал только `mailers-gateway-1`
+(`sha256:60b24279…`); соседние контейнеры (`auth-service`, `ekn`, `pim-mcp`,
+`caddy`) не пересоздавались, compose/`.env`/Caddy не менялись. Проверено:
+`/api/gateway/health` → 200 `{"status":"ok"}`; `/api/gateway/mcp-servers` → 200,
+`Cache-Control: no-store`, `pim.url =
+https://mcp.logic-team.pro/api/gateway/pim/mcp`, у обоих `token_env =
+SBE_AGENT_TOKEN`, `auth = agent-key`, значений токенов нет;
+`POST /api/gateway/pim/mcp` без ключа → 401 `unauthorized`, неверный/не-`sbg_`
+Bearer → 401 `invalid_agent_key`, `GET`/`PUT`/`DELETE` → 405; с валидным личным
+`sbg_` — `initialize` 200, `tools/list` 7 тулов `pim_*`, `tools/call
+pim_get_product` (`ekn=068863`) 200 `isError:false`, токен в ответах не
+встречается; SBE `initialize`/`tools/list` (9 тулов) без регресса. В env
+контейнера `PIM_MCP_TOKEN` присутствует, `QRC_API_TOKEN` отсутствует; `docker
+logs --tail 200 mailers-gateway-1` — 2 строки старта, совпадений
+`PIM_MCP_TOKEN`/`QRC_API_TOKEN`/`Bearer`/`sbg_` — 0. Живой отказ upstream не
+имитировался (покрыт Go-тестами `pim_proxy_test.go`).
+
+**Файлы self-hosted:** `manifest 71e70a7733080f596e398d7a75932121790475e95151b965ceed5cafb6a62911`,
+`main d9682f9f5929db3b60a9bf5c704e632f91f0b76b3cdf6b927762b4430d073f15`,
+`styles e6701269ce774f728f6baa04ff1af4f1499ed3dc3875f34965d98fb3369c4f15`
+(стили не менялись с 0.1.1). `uploadedAt` `2026-12-19T08:57:57Z` — из
+`registry_file_overrides` после `sh kb-selfhost.sh sbe-gateway` (не посчитано
+локально), `uploaded_by` `polishchuk@tn.ru`. Бэкап прежних файлов 0.1.1 и
+реестра — `/root/backups/gateway-plugin-20261219-085751/` (`plugins-sbe-gateway/`,
+`registry.json`); бэкап базового `www/registry.json` —
+`/opt/mailers/www/registry.json.bak-gateway-20261219-085811`. Запись
+`sbe-gateway` обновлена на месте, inode `858923` не менялся (sha256 файла
+`b75ddebf…` → `71f8182c…`). Базовый `www/registry.json` и эта git-копия
+обновлены до 0.1.2; в git-копии изменена ровно одна запись (`sbe-gateway`),
+записей **23**, набор `id` и порядок те же, сравнение с живым `/registry.json` —
+**0 расхождений**.
+
+Проверено по https: `/plugins/sbe-gateway/{manifest.json,main.js,styles.css}` —
+200, все три SHA-256 совпали с `git show main:<file>`, локальной сборкой и
+`hashes` живой записи `/registry.json`; `manifest.json` отдаёт `0.1.2`;
+запись `/registry.json` — `version 0.1.2`, `selfHosted: true`, `hashes`,
+`uploadedAt 2026-12-19T08:57:57Z`, `uploadedBy polishchuk@tn.ru`,
+`appId gateway`, `branch main`; 23 записи без дублей; серверные файлы и
+строка `registry_file_overrides` совпадают. Старые прямые `/api/pim/*` пока
+работают — закрытие/ротация `PIM_MCP_TOKEN` отдельным шагом инфра-окна.
+
+**Откат:** `gateway-service` — восстановить из
+`/root/backups/gateway-service-20261219-085533/gateway-service` и
+`cd /opt/mailers && docker compose up -d --build gateway` (БД не менялась);
+плагин/реестр — вернуть файлы из
+`/root/backups/gateway-plugin-20261219-085751/plugins-sbe-gateway/`, вернуть
+`www/registry.json` из бэкапа, вернуть в `registry_file_overrides` старые хэши
+(`manifest 1045f351…`, `main fe9696dd…`, `styles e6701269…`) и `uploaded_at
+2026-12-19T07:20:55Z`, откатить коммит реестра. Откат плагина на 0.1.1 вернёт
+нерабочий PIM, если прямые `/api/pim/*` уже закрыты/токен ротирован.
+
 ## 2026-12-19 — sbe-gateway 0.1.1 (два MCP-подключения; первая самораздача)
 
 `sbe-gateway` 0.1.0 → **0.1.1**. Клиент: два независимых MCP-подключения
