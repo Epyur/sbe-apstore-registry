@@ -1,5 +1,52 @@
 # AGENTS.md — sbe-apstore-registry
 
+## 2026-12-20 — sbe-gateway 0.1.3 (безопасное подключение OpenCode: только JSON-фрагмент)
+
+`sbe-gateway` 0.1.2 → **0.1.3**. Клиент: удалены CLI-команды `opencode mcp add`
+и заглушки с ключом в угловых скобках (инцидент: литеральный токен/`oauth:false`
+и OAuth-discovery на `epyur.fvds.ru`); остаётся только копирование
+JSON-фрагмента `mcp.servers` с `"oauth": false` и
+`Bearer {env:SBE_AGENT_TOKEN}` для `sbe`/`pim`, предупреждения про
+существующий `pim` в `opencode.jsonc` и запрет вставки ключа в файл/команду.
+Новость ЦУП 0.1.3. `gateway-service` не менялся и не пересобирался.
+Коммиты плагина: `backend` `d219174`, `main` `2d7d8b8` (срез без
+`gateway-service/`). Разбор — `sbe-gateway/AGENTS.md`.
+
+**Файлы self-hosted:** `manifest d4818018bb9fd05ac5899a8dd689c04c3142d2dd5c27c3c1c80dacc553c9924a`,
+`main 9672bcaa817a34555307358e4566288b5853a46689984b498fb55d8186530613`,
+`styles e6701269ce774f728f6baa04ff1af4f1499ed3dc3875f34965d98fb3369c4f15`
+(стили не менялись). `uploadedAt` `2026-12-20T13:03:57Z` — из
+`registry_file_overrides` после `sh kb-selfhost.sh sbe-gateway` (не посчитано
+локально), `uploaded_by` `polishchuk@tn.ru`. Бэкап прежних файлов 0.1.2 и
+реестра — `/root/backups/gateway-plugin-20261220-130353/`
+(`plugins-sbe-gateway/`, `registry.json`); бэкап базового `www/registry.json` —
+`/opt/mailers/www/registry.json.bak-gateway-20261220-130410`. Запись
+`sbe-gateway` обновлена на месте, inode `858923` не менялся (sha256 файла
+`71f8182c…` → `c0a462c6…`). Базовый `www/registry.json` и эта git-копия
+обновлены до 0.1.3; в git-копии изменена ровно одна запись (`sbe-gateway`),
+записей **23**, набор `id` и порядок те же, сравнение с живым `/registry.json` —
+**0 расхождений**.
+
+Проверено по https: `/plugins/sbe-gateway/{manifest.json,main.js,styles.css}` —
+200, все три SHA-256 совпали с `git show main:<file>`, локальной сборкой и
+`hashes` живой записи `/registry.json`; `manifest.json` отдаёт `0.1.3`;
+запись `/registry.json` — `version 0.1.3`, `selfHosted: true`, `hashes`,
+`uploadedAt 2026-12-20T13:03:57Z`, `uploadedBy polishchuk@tn.ru`,
+`appId gateway`, `branch main`; 23 записи без дублей; серверные файлы и
+строка `registry_file_overrides` совпадают. Read-only health: gateway
+`/api/gateway/health` 200; прокси PIM без ключа 401; контейнеры
+`gateway`/`pim-mcp`/`auth-service`/`caddy` не пересоздавались. Старые прямые
+`/api/pim/*` по-прежнему открыты (закрытие/ротация — отдельный шаг
+инфра-окна).
+
+**Откат:** вернуть файлы из
+`/root/backups/gateway-plugin-20261220-130353/plugins-sbe-gateway/` в
+`www/plugins/sbe-gateway/`, вернуть `www/registry.json` из бэкапа (или
+`/root/backups/gateway-plugin-20261220-130353/registry.json`), вернуть в
+`registry_file_overrides` прежние хэши (`manifest 71e70a77…`, `main
+d9682f9f…`, `styles e6701269…`) и `uploaded_at 2026-12-19T08:57:57Z`,
+откатить коммит реестра. `gateway-service` не откатывается (не менялся).
+
 ## 2026-12-19 — sbe-gateway 0.1.2 (PIM через прокси шлюза по личному ключу)
 
 `sbe-gateway` 0.1.1 → **0.1.2**. Клиент: PIM MCP теперь через прокси
