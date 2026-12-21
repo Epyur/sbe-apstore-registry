@@ -1,5 +1,71 @@
 # AGENTS.md — sbe-apstore-registry
 
+## 2026-12-21 — W7: sbe-gateway 0.1.5 и новый плагин sbe-devassist 0.1.0
+
+**`sbe-gateway` 0.1.4 → 0.1.5.** Клиент: третье MCP-подключение `devassist`
+(прокси `https://mcp.logic-team.pro/api/gateway/devassist/mcp`, личный ключ
+`SBE_AGENT_TOKEN`, `devassist:read`/`devassist:write`), настройки/проверка/промт
+и `install-token.ps1` обновлены; `gateway-service` уже выложен из `60611be`
+(W6), не пересобирался. Коммиты плагина: `backend` `351bfd9`, `main` `8c36fa7`
+(срез без `gateway-service/`). Разбор — `sbe-gateway/AGENTS.md`.
+
+**Новый плагин `sbe-devassist` 0.1.0.** Первая публикация (W7.2): клиентский
+срез `backend` `8d77bee` → `main` `4708d54` без `devassist-service/`; версия
+`0.1.0` в `manifest.json`/`package.json`/`package-lock.json`; в
+`scripts/check_devassist_logic.mjs` добавлен `SKIP` сверки с
+`devassist-service/static/openapi.yaml` при отсутствии файла в клиентском срезе.
+Разбор — `sbe-devassist/AGENTS.md`.
+
+**Запись `sbe-devassist` в реестре:** `id`/`dir` `sbe-devassist`, `name`
+«LogicTEAM.Помощник разработчика», `repo` `Epyur/sbe-devassist`, `branch`
+`main`, `hasView: true`, `categories: ["tools"]`, `ownerEmail`
+`polishchuk@tn.ru`, `appId: devassist`, `selfHosted: true`, `hashes`,
+`uploadedAt`, `uploadedBy: polishchuk@tn.ru`, `version: 0.1.0`.
+
+**Файлы self-hosted:** `sbe-devassist` — `manifest
+e7774b74c24643e16156754214b3b069dbef547a2723857ad8df235882066ab2`, `main
+061fff21226ffc7deb8042c53e48cc108906555e896356534ecb361a4faa2493`, `styles
+80d2fbdab92c539ef80d62e80db67a1d83237193a572ae99cf0ef85a5ab42ba3`;
+`sbe-gateway` — `manifest
+fda95114b3bc042c58d3041794a533490d5ee370378d15ccc458343f52070ec9`, `main
+ac933470cb0e4280f6a004aeb75cc57e18a61161c4665c15aa6b24cc526095ab`, `styles
+e6701269ce774f728f6baa04ff1af4f1499ed3dc3875f34965d98fb3369c4f15` (не менялся).
+`uploadedAt` обоих — `2026-12-21T12:31:41Z` из `registry_file_overrides` после
+`sh kb-selfhost.sh sbe-devassist` и `sh kb-selfhost.sh sbe-gateway` (не
+локальный расчёт). Бэкап реестра и прежних файлов `sbe-gateway` 0.1.4 —
+`/root/backups/w7-release-20261221-123136/` (`registry.json`,
+`plugins-sbe-gateway/`); каталога `sbe-devassist` до релиза не было. Бэкап
+базового `www/registry.json` —
+`/opt/mailers/www/registry.json.bak-w7-20261221-123157`. Записи `sbe-gateway`
+(обновлена) и `sbe-devassist` (добавлена) внесены in-place, inode `858923` не
+менялся (sha256 файла `4d32aaf6…` → `e7ee296f…`); записей **24**, `id`
+уникальны, порядок прежних 23 сохранён. Базовый `www/registry.json` и эта
+git-копия синхронизированы; сравнение с живым `/registry.json` — **0
+расхождений**.
+
+Проверено по https: `/plugins/sbe-devassist/{manifest.json,main.js,styles.css}`
+(200; manifest `0.1.0`) и `/plugins/sbe-gateway/{manifest.json,main.js,styles.css}`
+(200; manifest `0.1.5`) — все SHA-256 совпали с `git show main:<file>`,
+локальной сборкой и `hashes` живого `/registry.json`; `/registry.json` отдаёт
+24 записи без дублей, `sbe-gateway` 0.1.5 и `sbe-devassist` 0.1.0 с `appId`,
+`selfHosted`, `hashes`, `uploadedAt`. Живая приёмка W7.3: `/api/devassist/health`
+200, `/api/gateway/health` 200, `/api/gateway/devassist/mcp` и `/api/gateway/pim/mcp`
+без ключа 401, `/api/devassist/permissions/me` и `POST
+/api/devassist/identifiers/check` без токена 401, `/internal/*` снаружи 404;
+контейнеры `devassist`/`devassist-db` healthy, `auth-service`/`platform`/
+`gateway`/`caddy`/`pim-mcp` не сломаны; `DEVASSIST_WRITE_ENABLED=false`.
+Личный `sbg_`-ключ в локальном окружении отсутствовал → прокси `initialize`/
+`tools/list` (10 read-тулов) оставлены на ручную проверку в Obsidian/OpenCode.
+
+**Откат:** удалить `/opt/mailers/www/plugins/sbe-devassist/` и строку
+`registry_file_overrides` для `sbe-devassist`; для `sbe-gateway` вернуть файлы
+из `/root/backups/w7-release-20261221-123136/plugins-sbe-gateway/` и прежние
+хэши (`manifest 75f8a7b5…`, `main 6a6bb689…`, `styles e6701269…`,
+`uploaded_at 2026-12-21T09:08:54Z`) в `registry_file_overrides`; вернуть
+`www/registry.json` из `/opt/mailers/www/registry.json.bak-w7-20261221-123157`
+(или `/root/backups/w7-release-20261221-123136/registry.json`) и откатить
+коммит реестра. `gateway-service`/`devassist-service`/Caddy не менялись.
+
 ## 2026-12-21 — sbe-gateway 0.1.4 (полный JSON sbe+pim, install-token.ps1, промт для агента)
 
 `sbe-gateway` 0.1.3 → **0.1.4**. Клиент: `DEFAULT_SETTINGS.mcp.pim.enabled =

@@ -468,14 +468,36 @@
       "ownerEmail": "polishchuk@tn.ru",
       "appId": "gateway",
       "selfHosted": true,
-      "uploadedAt": "2026-12-21T09:08:54Z",
+      "uploadedAt": "2026-12-21T12:31:41Z",
       "uploadedBy": "polishchuk@tn.ru",
       "hashes": {
-        "manifest": "75f8a7b551e01feb37a510ba6b9e509a9a32656d6c74ebdea3d68b0dd9b974b2",
-        "main": "6a6bb689146893c0405ed0e4a5feb2d1b8445d73c5b0cadc6750d64da04ba7c8",
+        "manifest": "fda95114b3bc042c58d3041794a533490d5ee370378d15ccc458343f52070ec9",
+        "main": "ac933470cb0e4280f6a004aeb75cc57e18a61161c4665c15aa6b24cc526095ab",
         "styles": "e6701269ce774f728f6baa04ff1af4f1499ed3dc3875f34965d98fb3369c4f15"
       },
-      "version": "0.1.4"
+      "version": "0.1.5"
+    },
+    {
+      "id": "sbe-devassist",
+      "dir": "sbe-devassist",
+      "name": "LogicTEAM.Помощник разработчика",
+      "repo": "Epyur/sbe-devassist",
+      "branch": "main",
+      "hasView": true,
+      "categories": [
+        "tools"
+      ],
+      "ownerEmail": "polishchuk@tn.ru",
+      "appId": "devassist",
+      "selfHosted": true,
+      "uploadedAt": "2026-12-21T12:31:41Z",
+      "uploadedBy": "polishchuk@tn.ru",
+      "hashes": {
+        "manifest": "e7774b74c24643e16156754214b3b069dbef547a2723857ad8df235882066ab2",
+        "main": "061fff21226ffc7deb8042c53e48cc108906555e896356534ecb361a4faa2493",
+        "styles": "80d2fbdab92c539ef80d62e80db67a1d83237193a572ae99cf0ef85a5ab42ba3"
+      },
+      "version": "0.1.0"
     }
   ]
 }
