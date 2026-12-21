@@ -1,5 +1,49 @@
 # AGENTS.md — sbe-apstore-registry
 
+## 2026-12-21 — sbe-gateway 0.1.6 (devassist-доступы ключа опциональны)
+
+`sbe-gateway` 0.1.5 → **0.1.6**. Клиент: исправлен инцидент создания ключа —
+доступы `devassist:read`/`devassist:write` теперь опциональны и по умолчанию
+выключены (таблица в `src/agent-key-scopes.ts`; дефолтный набор
+`documents:read,kb:read,mail:read`), в форме подсказки про роль viewer/editor
+в `devassist`, при отказе `403 role_required` галочки/поля сохраняются; доступы
+`devassist:*` можно выбрать явно. Новость ЦУП 0.1.6. `gateway-service`, сервер
+и Caddy не менялись. Коммиты плагина: `backend` `7918522`, `main` `61fcabd`
+(срез без `gateway-service/`). Разбор — `sbe-gateway/AGENTS.md`.
+
+**Файлы self-hosted:** `manifest 721dd69e7f92874a145a319f7b875c01030a2dab865de43f1edd52b93cfaffd4`,
+`main e0344a03613241c6bce392dcdd38a8239e8029a6a7dc81abeb1e66ed6a37739f`,
+`styles e6701269ce774f728f6baa04ff1af4f1499ed3dc3875f34965d98fb3369c4f15`
+(стили не менялись). `uploadedAt` `2026-12-21T13:28:03Z` — из
+`registry_file_overrides` после `sh kb-selfhost.sh sbe-gateway` (не посчитано
+локально), `uploaded_by` `polishchuk@tn.ru`. Бэкап прежних файлов 0.1.5 и
+реестра — `/root/backups/gateway-plugin-20261221-132759/`
+(`plugins-sbe-gateway/`, `registry.json`); бэкап базового `www/registry.json` —
+`/opt/mailers/www/registry.json.bak-gateway-20261221-132815`. Запись
+`sbe-gateway` обновлена на месте, inode `858923` не менялся (sha256 файла
+`e7ee296f…` → `375846b2…`); записей **24**, `id` уникальны, изменена только
+`sbe-gateway` (остальные 23 включая `sbe-devassist` не тронуты). Базовый
+`www/registry.json` и эта git-копия обновлены до 0.1.6; сравнение git-копии с
+живым `/registry.json` — **0 расхождений**.
+
+Проверено по https: `/plugins/sbe-gateway/{manifest.json,main.js,styles.css}` —
+200, все три SHA-256 совпали с `git show main:<file>`, локальной сборкой и
+`hashes` живой записи `/registry.json`; `manifest.json` отдаёт `0.1.6`;
+запись `/registry.json` — `version 0.1.6`, `selfHosted: true`, `hashes`,
+`uploadedAt 2026-12-21T13:28:03Z`, `uploadedBy polishchuk@tn.ru`,
+`appId gateway`, `branch main`; 24 записи без дублей; серверные файлы и
+строка `registry_file_overrides` совпадают. Read-only health: gateway
+`/api/gateway/health` 200; прокси PIM без ключа 401; контейнеры
+`gateway`/`pim-mcp`/`auth-service`/`devassist`/`caddy` не пересоздавались.
+
+**Откат:** вернуть файлы из
+`/root/backups/gateway-plugin-20261221-132759/plugins-sbe-gateway/` в
+`www/plugins/sbe-gateway/`, вернуть `www/registry.json` из бэкапа (или
+`/root/backups/gateway-plugin-20261221-132759/registry.json`), вернуть в
+`registry_file_overrides` прежние хэши (`manifest fda95114…`, `main
+ac933470…`, `styles e6701269…`) и `uploaded_at 2026-12-21T12:31:41Z`,
+откатить коммит реестра. `gateway-service` не откатывается (не менялся).
+
 ## 2026-12-21 — W7: sbe-gateway 0.1.5 и новый плагин sbe-devassist 0.1.0
 
 **`sbe-gateway` 0.1.4 → 0.1.5.** Клиент: третье MCP-подключение `devassist`
