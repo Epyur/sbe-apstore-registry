@@ -1,5 +1,31 @@
 # AGENTS.md — sbe-apstore-registry
 
+## 2026-12-22 — sbe-lims 1.1.10 (подсказка IMAP-сервера без порта)
+
+`sbe-lims` 1.1.9 → **1.1.10**. В настройках приёма заявок по почте исправлена
+подсказка поля «IMAP-сервер»: пример хоста теперь `logic-team.pro` без порта
+(порт 993 lab-service добавляет сам), обновлены описание и плейсхолдер; новость
+ЦУП под 1.1.10. Сервер (`lab-service`) не менялся. Разбор — `sbe-lims/AGENTS.md`.
+
+**Файлы self-hosted:** `manifest
+c47fefa3445050b048c2cd9c03d2fd4bb6802198eb00616c6369216ca0b26d8c`, `main
+b42af336d2cac14438db8c008649f602a71d32221971a2e88fd6fa591cfae1ba`, `styles
+289f31186065883c4f6796bfe0152b14cac4cac06885f72bb4265ef9bf9c2cdf` (стили не
+менялись с 1.1.2). `uploadedAt` `2026-12-22T10:39:51Z` — из
+`registry_file_overrides` после `sh /tmp/lims_selfhost.sh sbe-lims ...` (не
+посчитано локально), `uploaded_by` `polishchuk@tn.ru`. Бэкап базового
+`www/registry.json` — `/opt/mailers/www/registry.json.bak_release_lims_1.1.10`.
+В git-копии изменена ровно одна запись (`sbe-lims`), записей **24**, набор `id`
+и порядок те же; базовый `www/registry.json` и git-копия обновлены до 1.1.10.
+Коммит плагина: `main` `0133568`; `backend` — docs-коммит с этой выкладкой
+(код плагина в `backend` не менялся).
+
+Проверено по https: `/plugins/sbe-lims/{manifest.json,main.js,styles.css}` —
+200, все три SHA-256 совпали с `hashes` живой записи `/registry.json` и с
+`git show main:<file>`; `manifest.json` отдаёт 1.1.10; `/registry.json` отдаёт
+`version 1.1.10`, `selfHosted: true`, `uploadedAt 2026-12-22T10:39:51Z`,
+`uploadedBy polishchuk@tn.ru`, `appId lab`, `branch main`.
+
 ## 2026-12-21 — sbe-gateway 0.1.6 (devassist-доступы ключа опциональны)
 
 `sbe-gateway` 0.1.5 → **0.1.6**. Клиент: исправлен инцидент создания ключа —
