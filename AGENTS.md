@@ -1,5 +1,47 @@
 # AGENTS.md — sbe-apstore-registry
 
+## 2026-12-30 — sbe-documents 0.2.11 (технические кнопки сайдбара в один ряд)
+
+`sbe-documents` 0.2.10 → **0.2.11**. Все технические кнопки сайдбара в одном ряду
+(`.tn-doc-sidebar-row`, без переноса): компактные «Импорт» и «Экспорт» (меню
+HTML/Excel) и icon-only значки синхронизации, настроек реестра и справки; в
+свёрнутом сайдбаре — столбик. Обновлены `help.ts`, `README.md`,
+`specification.md`; стенд `scripts/check_sidebar_layout.mjs` переписан (50/50);
+новость ЦУП под выпуск. Сервер `documents-service` не менялся и не раскатывался.
+Разбор и проверки — `sbe-documents/AGENTS.md` (запись 2026-12-30 и «Выпуск
+0.2.11»). Коммиты плагина: `backend` `39ef7a7`, `main` `cf42346` (черри-пик
+плагин-части, `documents-service/` не трогался).
+
+**Файлы self-hosted:** `manifest
+480e3d6b9c6c1c35afaeee5615bb08a92b73dae86d4474cb426bb4fe7627b9d9`, `main
+7c76a2e68a92c75821d8631cf25585ca18e53df5de8222c8654bea6f5752682f`, `styles
+fb0ed3943447663aa1b304e35f3f400c42246d3f1c9d2c91c4fa4f4cd48ed3f8`. `uploadedAt`
+`2026-12-30T11:20:21Z` — из `registry_file_overrides` после
+`sh /opt/mailers/kb-selfhost.sh sbe-documents`, `uploaded_by`
+`polishchuk@tn.ru`. Бэкап базового `www/registry.json` —
+`/opt/mailers/www/registry.json.bak_release_documents_0.2.11` (sha256
+`6f6123e8ccda31b779ab1eb1e37f133759848fb9cb4399b673147653531c7ef3`; на момент
+правки файл был на LF, 0 CRLF, 16581 байт → 16581, формат сохранён, правка на
+месте, inode `858923` не менялся); новый серверный `www/registry.json` sha256
+`5f813f9c5658f0e1330cdbe8d379ca1464049f2e1e57907b48bb859da22cd827`. В git-копии
+изменена ровно одна запись (`sbe-documents`), записей **24**, набор `id` и
+порядок те же; базовый `www/registry.json` и эта git-копия побайтово равны
+(`5f813f9c…` на обеих сторонах). Сравнение данных живого `/registry.json` с
+git-копией — **0 расхождений** (24 записи, живая раздача сериализует компактно
+с отсортированными ключами).
+
+Проверено по https: `/plugins/sbe-documents/{manifest.json,main.js,styles.css}` —
+200 (`application/json`, `text/javascript; charset=utf-8`, `text/css;
+charset=utf-8`), все три SHA-256 совпали с `hashes` живой записи
+`/registry.json` и с локальной сборкой (она же в коммите); `manifest.json`
+отдаёт `0.2.11`; `/registry.json` — 200 (`application/json; charset=utf-8`),
+`version 0.2.11`, `selfHosted: true`, `uploadedAt 2026-12-30T11:20:21Z`,
+`uploadedBy polishchuk@tn.ru`, `appId documents`, `branch main`; 24 записи без
+дублей. Подробности — `sbe-documents/AGENTS.md`, блок «Выпуск 0.2.11».
+
+**Резервный путь GitHub неприменим:** `Epyur/sbe-documents` закрытый, раздача
+идёт только с сервера (`selfHosted: true`).
+
 ## 2026-12-30 — sbe-documents 0.2.10 (компактный сайдбар, единый экспорт, кнопки-значки)
 
 `sbe-documents` 0.2.9 → **0.2.10**. Компактная техническая зона сайдбара:
