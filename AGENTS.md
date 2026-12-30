@@ -1,5 +1,44 @@
 # AGENTS.md — sbe-apstore-registry
 
+## 2026-12-30 — sbe-documents 0.2.9 (ОКПД2, фильтры по всем реквизитам, синонимы значений)
+
+`sbe-documents` 0.2.8 → **0.2.9**. Поле «Код ОКПД2» (несколько кодов через
+запятую) в карточке, форме, Excel и загрузке из папки; фильтры по всем 11
+полям-реквизитам с «Неопределён» и свёрнутыми группами; объединение одинаковых
+значений-синонимов администратором в «Настройках реестра». Сервер
+`documents-service` раскатан (поле `okpd2_code`, таблица
+`documents_filter_synonyms`, ручки `/api/documents/synonyms*`). Разбор и
+проверки — `sbe-documents/AGENTS.md` (запись 2026-12-30 и «Выпуск 0.2.9»),
+`documents-service/AGENTS.md`. Коммиты плагина: `backend` `8f77376`, `main`
+`795832a` (черри-пик без `documents-service/`).
+
+**Файлы self-hosted:** `manifest
+9d688d46254e8041a62f10b2d6e54590807d65f1fd1139d8fd82d6bca34f0e7b`, `main
+33baa02bfa9b04c26c10cdd48e15584e7df3ede34cead5b5f6d5410a6e6ba84d`, `styles
+9aab2787ff30d194ff20cc56c66f376d26db6c9ff2ed7394452af11350757a9e` (стили
+изменились — новые классы фильтров и синонимов; прошлая выкладка отдавала
+`086c74ae…`). `uploadedAt` `2026-12-30T10:34:23Z` — из
+`registry_file_overrides` после `sh /opt/mailers/kb-selfhost.sh sbe-documents`
+(не посчитано локально), `uploaded_by` `polishchuk@tn.ru`. Бэкап базового
+`www/registry.json` — `/opt/mailers/www/registry.json.bak_release_documents_0.2.9`
+(sha256 `c9e168fa…`; на момент правки файл был на LF, 0 CRLF, 16580 байт —
+формат сохранён, правка на месте, inode `858923` не менялся); бэкап прежних
+файлов плагина — `/root/backups/documents-plugin-20261230-0.2.9/plugins-sbe-documents-prev`.
+В git-копии изменена ровно одна запись (`sbe-documents`), записей **24**, набор
+`id` и порядок те же; базовый `www/registry.json` и эта git-копия побайтово
+равны (`b6fbfa3e…` на обеих сторонах). Сравнение живого `/registry.json` до и
+после замены — изменилась только `sbe-documents`.
+
+Проверено по https: `/plugins/sbe-documents/{manifest.json,main.js,styles.css}` —
+200, все три SHA-256 совпали с `hashes` живой записи `/registry.json` и с
+локальной сборкой (она же в коммите); `manifest.json` отдаёт `0.2.9`;
+`/registry.json` отдаёт `version 0.2.9`, `selfHosted: true`,
+`uploadedAt 2026-12-30T10:34:23Z`, `uploadedBy polishchuk@tn.ru`, `appId
+documents`, `branch main`; 24 записи без дублей.
+
+**Резервный путь GitHub неприменим:** `Epyur/sbe-documents` закрытый, раздача
+идёт только с сервера (`selfHosted: true`).
+
 ## 2026-12-30 — sbe-kb 0.4.8 (документы «Иные документы» открываются по клику; раздел не пропадает при сбое)
 
 `sbe-kb` 0.4.7 → **0.4.8**. В Обсидиане клик/средняя кнопка/правое меню по

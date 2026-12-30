@@ -246,13 +246,13 @@
       "ownerEmail": "polishchuk@tn.ru",
       "appId": "documents",
       "selfHosted": true,
-      "uploadedAt": "2026-11-24T14:27:25Z",
+      "uploadedAt": "2026-12-30T10:34:23Z",
       "uploadedBy": "polishchuk@tn.ru",
-      "version": "0.2.8",
+      "version": "0.2.9",
       "hashes": {
-        "manifest": "ebc60336929e618c4a985ddd628ffdf3f61cf59ea4899b6e423f49043c86f039",
-        "main": "0669f51957a04e633273e387dfe10195d7a2248a92b21807a68e2155da33ecfc",
-        "styles": "086c74ae1b4d3b0aa1e3ef05b81573dc56eacefbf010152a38af94db16cc2047"
+        "manifest": "9d688d46254e8041a62f10b2d6e54590807d65f1fd1139d8fd82d6bca34f0e7b",
+        "main": "33baa02bfa9b04c26c10cdd48e15584e7df3ede34cead5b5f6d5410a6e6ba84d",
+        "styles": "9aab2787ff30d194ff20cc56c66f376d26db6c9ff2ed7394452af11350757a9e"
       }
     },
     {
