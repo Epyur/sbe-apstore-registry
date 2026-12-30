@@ -1,5 +1,44 @@
 # AGENTS.md — sbe-apstore-registry
 
+## 2026-12-30 — sbe-kb 0.4.8 (документы «Иные документы» открываются по клику; раздел не пропадает при сбое)
+
+`sbe-kb` 0.4.7 → **0.4.8**. В Обсидиане клик/средняя кнопка/правое меню по
+ссылке документа из раздела `## Иные документы` теперь открывают presigned-ссылку
+через `GET /api/kb/file-link?key=documents/…` вместо постоянной ссылки
+`/api/documents/file?key=…`, которой нужен JWT «Документов» (было 401).
+При недоступности «Документов» раздел `## Иные документы` сохраняется в заметке и
+на сервере (сервер `kb-service` отвечает `502` вместо `200 []`, клиент не
+затирает раздел). Сервер: `file-link` принимает `documents/...` для документов,
+привязанных к карточкам БЗ (неизвестный — 404, сбой — 502, агенту — 403),
+`documentsRequestTimeout` 10 → 30 с, `links_expire_at` по фактическому сроку
+ссылки (7 дней). Разбор и проверки — `sbe-kb/AGENTS.md` (0.4.8b) и
+`sbe-kb/kb-service/AGENTS.md`. Коммиты плагина: `backend` `e4db1ff` (сервер
+`kb-service`) и `765e90b` (клиент 0.4.8b + срез 0.4.7), `main` `fdbc27c`
+(клиент 0.4.8).
+
+**Файлы self-hosted:** `manifest
+2f727591502203d4c4df9e1c9b5afc10d52b13dcad87c46e3f64961d7f59b3ae`, `main
+fb5bf7c7acc5f4422e981da6f9dfd37113b883befeb36f0940cb628fe37a6f63`, `styles
+f76b575b0ffb6f74bdd6b1fd6b6c841038ed1c9736e5530875023c25823d6495` (стили не
+менялись с 0.4.6). `uploadedAt` `2026-12-30T07:32:21Z` — из
+`registry_file_overrides` после `sh /opt/mailers/kb-selfhost.sh sbe-kb` (не
+посчитано локально), `uploaded_by` `polishchuk@tn.ru`. Бэкап базового
+`www/registry.json` — `/opt/mailers/www/registry.json.bak-20261230-kb048`
+(sha256 `50238836…`). В git-копии изменена ровно одна запись (`sbe-kb`),
+записей **24**, набор `id` и порядок те же; базовый `www/registry.json` и эта
+git-копия обновлены до 0.4.8 и побайтово равны (`c9e168fa…` на обеих сторонах),
+сравнение живого `/registry.json` до и после замены — изменилась только
+`sbe-kb`.
+
+Проверено по https: `/plugins/sbe-kb/{manifest.json,main.js,styles.css}` —
+200, все три SHA-256 совпали с `hashes` живой записи `/registry.json` и с
+локальной сборкой; `manifest.json` отдаёт `0.4.8`; `/registry.json` отдаёт
+`version 0.4.8`, `selfHosted: true`, `uploadedAt 2026-12-30T07:32:21Z`,
+`uploadedBy polishchuk@tn.ru`, `appId kb`, `branch main`; 24 записи без дублей.
+
+**Резервный путь GitHub неприменим:** `Epyur/sbe-kb` закрытый, раздача идёт
+только с сервера (`selfHosted: true`).
+
 ## 2026-12-22 — sbe-lims 1.1.10 (подсказка IMAP-сервера без порта)
 
 `sbe-lims` 1.1.9 → **1.1.10**. В настройках приёма заявок по почте исправлена
