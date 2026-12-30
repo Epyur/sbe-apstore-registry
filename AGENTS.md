@@ -1,5 +1,44 @@
 # AGENTS.md — sbe-apstore-registry
 
+## 2026-12-30 — sbe-documents 0.2.10 (компактный сайдбар, единый экспорт, кнопки-значки)
+
+`sbe-documents` 0.2.9 → **0.2.10**. Компактная техническая зона сайдбара:
+«Импорт» и единая кнопка «Экспорт» с меню HTML/Excel в одном ряду; служебные
+кнопки (синхронизация, настройки реестра, справка) — один ряд icon-only с
+`title`/`aria-label`; плотные фильтры (шрифт ≤ 12px, без отступов). Обновлены
+`help.ts`, `README.md`, `specification.md`, новость ЦУП; новый стенд
+`scripts/check_sidebar_layout.mjs`. Сервер `documents-service` не менялся и не
+раскатывался. Разбор и проверки — `sbe-documents/AGENTS.md` (запись 2026-12-30
+и «Выпуск 0.2.10»). Коммиты плагина: `backend` `75b0b84`, `main` `2e74f81`
+(черри-пик плагин-части, `documents-service/` не трогался).
+
+**Файлы self-hosted:** `manifest
+7149b19d37e2633e9da4997164f36ad2004ad0b20d7bdd6e47403c95405a5004`, `main
+dce72294a75ce95e48069d08459427bb98c1a7e0cfa43804f3167ef586f4c6cb`, `styles
+c1cf1a149d47c83394ea3aaf50d647efe8bf3fe4fcb55d1962d883a83804886a`. `uploadedAt`
+`2026-12-30T10:59:36Z` — из `registry_file_overrides` после
+`sh /opt/mailers/kb-selfhost.sh sbe-documents`, `uploaded_by`
+`polishchuk@tn.ru`. Бэкап базового `www/registry.json` —
+`/opt/mailers/www/registry.json.bak_release_documents_0.2.10` (sha256
+`b6fbfa3e…`; на момент правки файл был на LF, 0 CRLF, 16580 байт → 16581 —
+формат сохранён, правка на месте, inode `858923` не менялся). В git-копии
+изменена ровно одна запись (`sbe-documents`), записей **24**, набор `id` и
+порядок те же; базовый `www/registry.json` и эта git-копия побайтово равны
+(`6f6123e8…` на обеих сторонах, sha256 blob в git — `6f6123e8…`). Сравнение
+данных живого `/registry.json` с git-копией — **0 расхождений** (24 записи,
+живая раздача сериализует компактно).
+
+Проверено по https: `/plugins/sbe-documents/{manifest.json,main.js,styles.css}` —
+200 (`application/json`, `text/javascript; charset=utf-8`, `text/css;
+charset=utf-8`), все три SHA-256 совпали с `hashes` живой записи
+`/registry.json` и с локальной сборкой (она же в коммите); `manifest.json`
+отдаёт `0.2.10`; `/registry.json` — 200, `version 0.2.10`, `selfHosted: true`,
+`uploadedAt 2026-12-30T10:59:36Z`, `uploadedBy polishchuk@tn.ru`, `appId
+documents`, `branch main`; 24 записи без дублей.
+
+**Резервный путь GitHub неприменим:** `Epyur/sbe-documents` закрытый, раздача
+идёт только с сервера (`selfHosted: true`).
+
 ## 2026-12-30 — sbe-documents 0.2.9 (ОКПД2, фильтры по всем реквизитам, синонимы значений)
 
 `sbe-documents` 0.2.8 → **0.2.9**. Поле «Код ОКПД2» (несколько кодов через
