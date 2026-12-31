@@ -96,14 +96,14 @@
       "ownerEmail": "polishchuk@tn.ru",
       "appId": "agent",
       "selfHosted": true,
-      "uploadedAt": "2026-12-18T18:56:37Z",
+      "uploadedAt": "2026-12-31T08:18:34Z",
       "uploadedBy": "polishchuk@tn.ru",
       "hashes": {
-        "manifest": "02d8df1ca0694a4f6c5be3cec9bfa9f10a19891c1131d98e9ed062e72bd6c812",
-        "main": "315cd3d36581c7be6d0b36ce93c6d5db7216f9be21dea4369382610928d15b55",
+        "manifest": "83a321c520da4e91d4de3cc2f47d8243c43943013267d7ef1e6a3324cc7328f2",
+        "main": "378c2f98a6ffba1202a6ec9fa776a5a380b497db98db9c661169a733ea997492",
         "styles": "f04ede7f3796f54cfc4fe83816fb558057ea665b2555ba3427473da19daf86f1"
       },
-      "version": "0.5.7"
+      "version": "0.5.8"
     },
     {
       "id": "sbe-contacts",
