@@ -468,14 +468,14 @@
       "ownerEmail": "polishchuk@tn.ru",
       "appId": "gateway",
       "selfHosted": true,
-      "uploadedAt": "2026-12-21T13:28:03Z",
+      "uploadedAt": "2026-12-31T08:14:01Z",
       "uploadedBy": "polishchuk@tn.ru",
       "hashes": {
-        "manifest": "721dd69e7f92874a145a319f7b875c01030a2dab865de43f1edd52b93cfaffd4",
-        "main": "e0344a03613241c6bce392dcdd38a8239e8029a6a7dc81abeb1e66ed6a37739f",
+        "manifest": "ba5893285340385746960788a6f36d89d52e76e60b322dff3554f90ababca868",
+        "main": "fffd7a653e3b49e37f8977bb0c5d9c69311e97fa2d536713fdd9a74a68882620",
         "styles": "e6701269ce774f728f6baa04ff1af4f1499ed3dc3875f34965d98fb3369c4f15"
       },
-      "version": "0.1.6"
+      "version": "0.1.7"
     },
     {
       "id": "sbe-devassist",

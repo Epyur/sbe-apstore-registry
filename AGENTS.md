@@ -1,5 +1,48 @@
 # AGENTS.md — sbe-apstore-registry
 
+## 2026-12-31 — sbe-gateway 0.1.7 (одна запись `sbe` при `unified:true`)
+
+`sbe-gateway` 0.1.6 → **0.1.7**. Клиент: при `sbe.unified === true` в
+`GET /api/gateway/mcp-servers` плагин генерирует одну запись `sbe` (PIM и
+devassist внутри единого сервера), на старом сервере остаются прежние три
+сервера (`sbe + pim + devassist`); старые настройки `mcp.pim`/`mcp.devassist`
+сохраняются без потерь; новость ЦУП 0.1.7. Сервер `gateway-service` (фаза 3,
+JWT-ветки) выложен ранее из `341450a`, не менялся. Коммит плагина: `main`
+`d5fa12a` (клиентский срез без `gateway-service/`; `backend` — `9148395`,
+`0.1.7b`). Разбор — `sbe-gateway/AGENTS.md`.
+
+**Файлы self-hosted:** `manifest
+ba5893285340385746960788a6f36d89d52e76e60b322dff3554f90ababca868`, `main
+fffd7a653e3b49e37f8977bb0c5d9c69311e97fa2d536713fdd9a74a68882620`, `styles
+e6701269ce774f728f6baa04ff1af4f1499ed3dc3875f34965d98fb3369c4f15` (стили не
+менялись с 0.1.1). `uploadedAt` `2026-12-31T08:14:01Z` — из
+`registry_file_overrides` после `sh /opt/mailers/kb-selfhost.sh sbe-gateway`
+(не посчитано локально), `uploaded_by` `polishchuk@tn.ru`. Бэкап прежних
+файлов 0.1.6 и реестра — `/root/backups/gateway-plugin-20261231-111348/`
+(`plugins-sbe-gateway/`, `registry.json`, `override-before.txt`). Запись
+`sbe-gateway` в `www/registry.json` обновлена на месте: inode `858923` не
+менялся, размер 16581 → 16581, LF/0 CRLF; sha256 файла
+`5f813f9c…` → `4e6db8f7…`; записей **24**, `id` уникальны, изменена только
+`sbe-gateway`. Базовый `www/registry.json` и эта git-копия побайтово равны
+(`4e6db8f7…`), данные живого `/registry.json` и git-копии — **0 расхождений**.
+
+Проверено по https: `/plugins/sbe-gateway/{manifest.json,main.js,styles.css}` —
+200 (`application/json`, `text/javascript; charset=utf-8`, `text/css;
+charset=utf-8`), размеры 395/163060/27459, все три SHA-256 совпали с
+`git show main:<file>`, локальной сборкой и `hashes` живой записи
+`/registry.json`; `manifest.json` отдаёт `0.1.7`; `/registry.json` — 200,
+`version 0.1.7`, `selfHosted: true`, `uploadedAt 2026-12-31T08:14:01Z`,
+`uploadedBy polishchuk@tn.ru`, `appId gateway`, `branch main`; 24 записи без
+дублей. Строка `registry_file_overrides` совпадает с файлами.
+
+**Откат:** вернуть файлы из
+`/root/backups/gateway-plugin-20261231-111348/plugins-sbe-gateway/` в
+`www/plugins/sbe-gateway/`, `registry.json` из того же бэкапа в
+`/opt/mailers/www/registry.json` (или вернуть прежние хэши в
+`registry_file_overrides`: `manifest 721dd69e…`, `main e0344a03…`,
+`styles e6701269…`, `uploaded_at 2026-12-21T13:28:03Z`), откатить коммит
+реестра; `gateway-service` не откатывается (не менялся).
+
 ## 2026-12-30 — sbe-documents 0.2.11 (технические кнопки сайдбара в один ряд)
 
 `sbe-documents` 0.2.10 → **0.2.11**. Все технические кнопки сайдбара в одном ряду
